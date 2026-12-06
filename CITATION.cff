@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite both the software and the paper."
+title: "Recipient Model for Adaptive Explanation in Interactive Intelligent Systems"
+abstract: >-
+  Reference implementation of the stability-based taxonomy of human factors for adaptive explanation: an Ecore metamodel of recipient factors, OCL/EVL well-formedness invariants, and an Epsilon EOL derivation engine that computes explanation requirements from a recipient model.
+type: software
+license: MIT
+version: 1.0.0
+authors:
+  - family-names: "El Youssr"
+    given-names: "Mohamed Amine"
+    affiliation: "IMS Research Team, ENSIAS, Mohammed V University in Rabat, Morocco"
+  - family-names: "Salih"
+    given-names: "Nihal"
+    affiliation: "IMS Research Team, ENSIAS, Mohammed V University in Rabat, Morocco"
+  - family-names: "Laghouaouta"
+    given-names: "Youness"
+    affiliation: "National Institute of Posts and Telecommunications, Rabat, Morocco"
+  - family-names: "El Hamlaoui"
+    given-names: "Mahmoud"
+    affiliation: "IMS Research Team, ENSIAS, Mohammed V University in Rabat, Morocco"
+keywords:
+  - explainable artificial intelligence
+  - model-driven engineering
+  - human factors
+  - adaptive explanation
+repository-code: "https://github.com/MA-ysr/recipient-model-xai"
+preferred-citation:
+  type: article
+  title: "Modeling the Recipient: A Stability-Based Taxonomy of Human Factors for Adaptive Explanation in Interactive Intelligent Systems"
+  journal: "IEEE Access"
+  year: 2026
+  authors:
+    - family-names: "El Youssr"
+      given-names: "Mohamed Amine"
+    - family-names: "Salih"
+      given-names: "Nihal"
+    - family-names: "Laghouaouta"
+      given-names: "Youness"
+    - family-names: "El Hamlaoui"
+      given-names: "Mahmoud"
