@@ -107,3 +107,5 @@ Run Configurations → **EVL Validation**, source `src/validate.evl`, model `mod
 ### Running the sensitivity analysis
 
 **EOL Program**, source `src/sensitivity.eol`, model `model/personas.model`. Each factor's weight is set in turn to 0, 0.5, 2 and 4 while the others stay at 1, and every derived value that changes is reported with the weight at which it changes. Compare against `logs/sensitivity-personas.txt`.
+
+The log reports only the values that change. `logs/sensitivity-full.csv` gives the complete grid (352 rows, one per recipient × perturbed factor × weight × property ) with a `status` column marking each cell `changed` or `unchanged`. It is derived from `logs/sensitivity-personas.txt` by expanding each baseline with the reported flips, so it needs no re-run: 44 cells change and 308 do not.
