@@ -25,6 +25,7 @@ keywords:
   - human factors
   - adaptive explanation
 repository-code: "https://github.com/MA-ysr/recipient-model-xai"
+date-released: "2026-12-07"
 preferred-citation:
   type: article
   title: "Modeling the Recipient: A Stability-Based Taxonomy of Human Factors for Adaptive Explanation in Interactive Intelligent Systems"
