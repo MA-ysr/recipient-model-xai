@@ -106,12 +106,13 @@
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="ExplanationRequirement">
     <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
-      <details key="constraints" value="salienceWithinContent respectsAccessibility respectsGranularityCap onDemandIsFuller sameRecipient layRegisterForLowLiteracy"/>
+      <details key="constraints" value="salienceWithinContent respectsAccessibility respectsGranularityCap respectsContentCap onDemandIsFuller sameRecipient layRegisterForLowLiteracy"/>
     </eAnnotations>
     <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
       <details key="salienceWithinContent" value="content->includesAll(salience)"/>
       <details key="respectsAccessibility" value="profile.traits->selectByKind(AccessibilityNeed)->forAll(a | not a.excludedModalities->includes(modality))"/>
       <details key="respectsGranularityCap" value="request.factors->selectByKind(SecurityPrivacyConstraint)->forAll(s | let order : Sequence(GranularityLevel) = Sequence{GranularityLevel::headline, GranularityLevel::factorList, GranularityLevel::mechanistic} in order->indexOf(granularity) &lt;= order->indexOf(s.granularityCap))"/>
+      <details key="respectsContentCap" value="request.factors->selectByKind(SecurityPrivacyConstraint)->forAll(s | let order : Sequence(GranularityLevel) = Sequence{GranularityLevel::headline, GranularityLevel::factorList, GranularityLevel::mechanistic} in order->indexOf(s.granularityCap) &lt; order->indexOf(GranularityLevel::factorList) implies not content->includes(ContentElement::fullAttribution))"/>
       <details key="onDemandIsFuller" value="granularityOnDemand &lt;> null implies (let order : Sequence(GranularityLevel) = Sequence{GranularityLevel::headline, GranularityLevel::factorList, GranularityLevel::mechanistic} in order->indexOf(granularityOnDemand) > order->indexOf(granularity))"/>
       <details key="sameRecipient" value="profile.recipient = context.recipient"/>
       <details key="layRegisterForLowLiteracy" value="profile.traits->selectByKind(AIMLLiteracy)->forAll(l | l.level = Level::low implies register = Register::lay)"/>
