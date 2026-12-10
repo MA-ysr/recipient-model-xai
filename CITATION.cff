@@ -5,7 +5,7 @@ abstract: >-
   Reference implementation of the stability-based taxonomy of human factors for adaptive explanation: an Ecore metamodel of recipient factors, OCL/EVL well-formedness invariants, and an Epsilon EOL derivation engine that computes explanation requirements from a recipient model.
 type: software
 license: MIT
-version: 1.0.0
+version: 1.0.1
 authors:
   - family-names: "El Youssr"
     given-names: "Mohamed Amine"
@@ -25,7 +25,7 @@ keywords:
   - human factors
   - adaptive explanation
 repository-code: "https://github.com/MA-ysr/recipient-model-xai"
-date-released: "2026-12-07"
+date-released: "2026-12-10"
 preferred-citation:
   type: article
   title: "Modeling the Recipient: A Stability-Based Taxonomy of Human Factors for Adaptive Explanation in Interactive Intelligent Systems"
