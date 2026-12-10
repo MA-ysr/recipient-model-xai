@@ -14,7 +14,7 @@ The paper specifies a taxonomy of recipient factors, a mapping from those factor
 
 ```
 model/
-  huFaMo.ecore            the metamodel: 17 factor classes across three stability bands, the explanation requirement, and seven OCL well-formedness invariants
+  huFaMo.ecore            the metamodel: 17 factor classes across three stability bands, the explanation requirement, and eight OCL well-formedness invariants
   personas.model          set 1 — the paper's running example
   edgecases.model         set 2 — five degenerate or conflicting configurations
   validation.model        set 3 — one well-formed and six ill-formed requirements
@@ -69,7 +69,7 @@ Run with `derive.eol`.
 
 Seven explanation requirements: one well formed, and six each violating exactly one invariant — selecting an excluded modality, foregrounding content that was never included, exceeding a confidentiality cap, combining one recipient's profile with another's session, offering an on-demand layer no fuller than the primary setting, and using a technical register for a recipient with low AI/ML literacy. A request without a stated purpose is included in the same model.
 
-Run with `validate.evl`. The expected result is seven diagnostics, one per rule, and none against the well-formed requirement.
+Run with `validate.evl`. The expected result is seven diagnostics, one for each invariant these instances exercise, and none against the well-formed requirement. The eighth invariant, respectsContentCap, is not exercised here: the derivation removes the capped content element before scoring, as ec5-securitycap in Set 2 shows.
 
 ---
 
@@ -108,4 +108,4 @@ Run Configurations → **EVL Validation**, source `src/validate.evl`, model `mod
 
 **EOL Program**, source `src/sensitivity.eol`, model `model/personas.model`. Each factor's weight is set in turn to 0, 0.5, 2 and 4 while the others stay at 1, and every derived value that changes is reported with the weight at which it changes. Compare against `logs/sensitivity-personas.txt`.
 
-The log reports only the values that change. `logs/sensitivity-full.csv` gives the complete grid (352 rows, one per recipient × perturbed factor × weight × property ) with a `status` column marking each cell `changed` or `unchanged`. It is derived from `logs/sensitivity-personas.txt` by expanding each baseline with the reported flips, so it needs no re-run: 44 cells change and 308 do not.
+The log reports only the values that change. logs/sensitivity-full.csv gives the complete grid: 576 rows, one for each recipient, perturbed factor, weight and derived value, of which 44 differ from the baseline and 532 do not.
